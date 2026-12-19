@@ -67,7 +67,7 @@ def render(data):
         n = task["checks"]
         rows.append(f"| {name} | {count}/{n} | {ratio(count, n)} |")
     rows += ["", "## [Inference builds](studies/gpu.md)", "",
-             "PP measures prompt processing. TG measures generation. The number is the token count.",
+             "This table covers 10 December. The [next build](studies/gpu.md) reversed the TG512 ranking on 11 December. PP measures prompt processing. TG measures generation. The number is the token count.",
              "", "| Test | 13.0 (tokens/s) | 13.5 (tokens/s) | Change |", "| --- | ---: | ---: | ---: |"]
     for key in ("PP512", "PP4096", "TG128", "TG512"):
         x, y = b["13.0"][key], b["13.5"][key]

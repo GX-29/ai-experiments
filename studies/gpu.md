@@ -1,25 +1,27 @@
-# When faster prompt processing coincides with slower generation
+# Comparing prompt processing and generation on an RTX 4090
 
-[Experiment index](../README.md) · [Measurement data](../data/measurements.json) · [Calculated changes](../RESULTS.md)
+[Experiment index](../README.md) · [10 December data](../data/measurements.json) · [Calculated changes](../RESULTS.md)
 
-**10 December 2026 · NVIDIA RTX 4090, 24 GB**
+**10–11 December 2026 · NVIDIA RTX 4090, 24 GB**
 
-I tested two local inference configurations and recorded prompt processing and token generation separately. A longer generation test reversed the apparent winner. This matters for a coding assistant that reads source files and then writes a substantial patch.
+On 10 December, the configuration labelled 13.5 handled long prompts faster but generated a 512-token response more slowly. On 11 December, it led on both measures. The build changed between those dates, so the logs cannot isolate the effect of the CUDA runtime.
 
-## Two llama.cpp configurations
+## What the logs show
 
-Both run summaries identify the model as `Qwen4-35B-A3B UD-Q4_K_XL`. They record driver 617.42, Flash Attention, Q8_0 keys and values, 99 requested GPU layers and five repetitions. The column names are the CUDA labels used for each build. Rates are in tokens per second.
+Rates are in tokens per second. Each percentage compares the second configuration with the first on the same day.
 
-| Workload | 13.0 build | 13.5 build | Change |
-| --- | ---: | ---: | ---: |
-| Process 512 input tokens | 4,068.41 | 7,294.03 | +79.3% |
-| Process 4,096 input tokens | 4,711.01 | 7,326.16 | +55.5% |
-| Generate 128 tokens | 154.16 | 164.69 | +6.8% |
-| Generate 512 tokens | 159.17 | 127.23 | −20.1% |
+| Date | llama.cpp build | Workload | 13.0 | 13.5 | Change |
+| --- | --- | --- | ---: | ---: | ---: |
+| 10 Dec | `7c2e69172` | Process 512 input tokens | 4,068.41 | 7,294.03 | +79.3% |
+| 10 Dec | `7c2e69172` | Process 4,096 input tokens | 4,711.01 | 7,326.16 | +55.5% |
+| 10 Dec | `7c2e69172` | Generate 128 tokens | 154.16 | 164.69 | +6.8% |
+| 10 Dec | `7c2e69172` | Generate 512 tokens | 159.17 | 127.23 | −20.1% |
+| 11 Dec | `274bb18ba` | Process 4,096 input tokens | 4,431.75 | 7,591.74 | +71.3% |
+| 11 Dec | `274bb18ba` | Generate 512 tokens | 167.04 | 177.11 | +6.0% |
 
-The second build processed both prompts faster. With 512 generated tokens, it fell behind by 31.94 tokens/s. A single combined score would obscure that trade-off.
+The 10 December summaries identify `Qwen4-35B-A3B UD-Q4_K_XL`, driver 617.42, Flash Attention, Q8_0 keys and values, 99 requested GPU layers and five repetitions. The 11 December rows show the two workloads available for comparison in the review notes.
 
-These figures come from a saved run summary on a non-stock test system. Individual repetitions, binary equivalence and a matching weight fingerprint are unavailable. The comparison cannot isolate the effect of CUDA. The [single diagnostic run](inference.md) used a different setup, so its numbers stay separate.
+The labels come from local folders. The records cannot verify every loaded library, identical model bytes or who ran each test. A [separate diagnostic run](inference.md) used different settings.
 
 ## Matrix throughput in PyTorch
 

@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b1420">
+<title>VENTO V12 · Husain AlFadhli</title>
+<meta name="description" content="Explore a 60° V12 and follow one cylinder through the four strokes of a 720° cycle. An interactive mechanical study by Husain AlFadhli.">
+<link rel="stylesheet" href="viewer.css">
+</head>
+<body>
+<header><a id="back" href="https://husain-alfadhli.hkfaaf.chatgpt.site/#projects">Husain AlFadhli</a><span id="project">Mechanical study</span><button id="lang" lang="ar">العربية</button></header>
+<main>
+<section class="instrument">
+<div class="title"><h1 dir="ltr">VENTO <em>V12</em></h1><span id="spec" dir="ltr">60° &nbsp; / &nbsp; 12 CYL &nbsp; / &nbsp; 4 STROKE</span></div>
+<div class="modes" id="modes" role="group">
+<button data-mode="cut">Cutaway</button><button data-mode="full">Complete</button><button data-mode="exploded">Exploded</button><button data-mode="tour">Film · 54s</button>
+</div>
+<div id="stage" tabindex="0">
+<canvas id="film"></canvas><canvas id="drawing" hidden></canvas>
+<span id="status" role="status">Preparing engine…</span>
+<div id="tools"><button id="zi">+</button><button id="zo">−</button><button id="reset">↺</button></div>
+<div id="caption" hidden></div>
+</div>
+<div class="hint"><span id="drag"></span><span><span id="format"></span> <button id="diagram" hidden>Use diagram</button></span></div>
+<div class="drive">
+<button id="play"></button>
+<div class="control"><label for="rpm" id="speed"></label><input type="range" min="600" max="7800" step="100" value="1800" id="rpm" dir="ltr"></div>
+<output for="rpm" dir="ltr"><b id="number">1,800</b> RPM</output>
+</div>
+</section>
+<aside>
+<section class="panel parts"><h2 id="component"></h2>
+<div id="parts"></div><p id="details" aria-live="polite"></p></section>
+<section class="panel">
+<div class="row"><h2 id="cycle"></h2><strong id="angle" dir="ltr">0°</strong></div>
+<div id="strokes" dir="ltr"></div>
+<input id="crank" type="range" min="0" max="719" step="1" value="0" dir="ltr">
+<p id="explain"></p>
+<div class="row order"><h2 id="ignition"></h2><button id="step"></button></div>
+<div id="pulses" dir="ltr"></div><p id="explain2"></p>
+</section>
+</aside>
+</main>
+<footer><span id="by"></span><a href="https://github.com/GX-29/ai-experiments/tree/main/examples/vento-v12" id="source">Source &amp; method</a></footer>
+<noscript>Enable JavaScript to explore this model.</noscript>
+<script src="backup.js"></script>
+<script src="three.min.js"></script>
+<script src="machine.js"></script>
+<script src="viewer.js"></script>
+</body>
+</html>

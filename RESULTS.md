@@ -30,7 +30,7 @@ Percent changes use the first column as the baseline. Each row stands on its own
 
 ## [Inference builds](studies/gpu.md)
 
-PP measures prompt processing. TG measures generation. The number is the token count.
+This table covers 10 December. The [next build](studies/gpu.md) reversed the TG512 ranking on 11 December. PP measures prompt processing. TG measures generation. The number is the token count.
 
 | Test | 13.0 (tokens/s) | 13.5 (tokens/s) | Change |
 | --- | ---: | ---: | ---: |

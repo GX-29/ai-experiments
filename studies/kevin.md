@@ -29,4 +29,4 @@ The four calls belonged to one run. They do not estimate an overall model succes
 
 Start with a small test building whose ground-floor entrance connects to a roof landing. Check for a continuous walkable route between them. Then remove the only connecting staircase and repeat the check. The first layout should pass and the second should identify the unreachable landing, even if both construction queues finish.
 
-This is a proposed test. The observations above came from the original local prototype. The private project files and generated worlds are outside this repository.
+This is a proposed test. The observations above come from the original test conversations. The implementation and generated worlds are unavailable for independent replay, so this case study covers my testing and review only.

@@ -1,25 +1,33 @@
-# Gym PR Tracker · Reopening workout records offline
+# Gym PR Tracker · Opening saved records offline after an update
 
-[Back to the experiment index](../README.md)
+[Project index](../README.md) · [Try the storage example](../examples/offline-tracker/)
 
-**November 2026** · Can someone check a previous personal record at the gym when the phone has no connection?
+**November–December 2026 · iPhone web app**
 
-## What I tested
+Could I open my workout history at the gym after an app update, even with no network connection?
 
-I defined the requirements for this personal project and used Codex to help build the first version of the web app. On an iPhone, I logged personal records and cardio sessions, added photos and reopened saved records offline.
+## The update I tested
 
-That check established that I could read saved entries on the device I tested. Whether a photo would still load after closing the app and reopening it offline is a separate question.
+I specified an English and Arabic workout tracker, requested staged releases and tested the app on my iPhone. Codex generated the application code, storage migrations and automated tests.
 
-## Proposed acceptance test
+An interrupted service worker update could leave the phone running an older version. The repair made the app check for the approved update again after a restart. The release log recorded 63 passing automated checks for that fix.
 
-Use a test build on an iPhone with an empty workout history. The entries below are fictional. Record the build, iOS version and browser before starting.
+On the phone, I logged personal records and cardio sessions and attached photos. **After the update, my saved records and photos were still available in airplane mode.** That result covers one phone and one installed release.
+
+## Where testing stopped
+
+A later cloud backup candidate recorded 76 passing checks. Its suite overlapped with the earlier 63 checks. Uploading a backup, restoring it on a clean device and confirming the result on the phone still need an end-to-end trial.
+
+## How to repeat the device check
+
+Record the browser, operating system and app version. Use fictional data on a test device.
 
 | Step | Action | Expected result |
 | --- | --- | --- |
-| 1 | While online, log a bench press personal record of 40 kg and a 12-minute cycling session. | The history shows one entry for each activity with the correct units. |
-| 2 | Add a test image of a blue square. Open it, then close the app. | The image is visible before closing. |
-| 3 | Enable airplane mode, confirm Wi-Fi is off and reopen the app. | Both entries open and still show 40 kg and 12 minutes. |
-| 4 | Open the saved image while offline. | The blue square opens at full size. |
-| 5 | Reconnect and reload the history. | Each entry still appears exactly once. |
+| 1 | Log a 40 kg bench press and a 12-minute cycling session. Attach a blue test image. | Both activities show the correct units and the image opens. |
+| 2 | Interrupt an available update, close the app and reopen it online. | The app finds the approved update again. |
+| 3 | Complete the update and confirm the new version. | Both entries remain in the history. |
+| 4 | Close the app, enable airplane mode, turn off Wi-Fi and reopen it. | Both records and the full-size image open offline. |
+| 5 | Reconnect and reload the history. | Each activity appears exactly once. |
 
-Record each result separately. If the entries open but the photo fails, report the image failure alongside the successful record check.
+The [browser example](../examples/offline-tracker/) illustrates a storage migration with invented data. The device test above also checks the update mechanism and offline restart.

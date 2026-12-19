@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gym PR Tracker · Offline update test</title>
+<style>
+* { box-sizing: border-box }
+body { margin: 0; color: #142d3b; background: #f3f7f6; font: 16px/1.55 system-ui, sans-serif }
+main { width: min(100% - 40px, 880px); margin: 6vh auto }
+header, .row, .heading { display: flex; align-items: center; justify-content: space-between; gap: 12px }
+header { padding-bottom: 20px; border-bottom: 1px solid #ccd8d5; flex-wrap: wrap }
+.brand { font-size: 18px; font-weight: 750; letter-spacing: -.5px }
+.label { font: 700 12px/1.45 ui-monospace, monospace; letter-spacing: 1px; text-transform: uppercase }
+header .label, #version { color: #08675e }
+h1 { font-size: clamp(2rem, 5vw, 3.2rem); letter-spacing: -.048em; margin: 36px 0 12px; line-height: 1.13 }
+.intro { max-width: 665px; color: #455e69; margin: 0 0 30px }
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px }
+section { padding: clamp(20px, 3vw, 32px); border-radius: 18px }
+section:first-child { background: #102e3c; color: #f7fcfa; display: flex; flex-direction: column; align-items: flex-start }
+section:first-child .label { color: #99e3cf }
+section:last-child { background: white; border: 1px solid #dce6e1 }
+h2 { font-size: 23px; letter-spacing: -.6px; line-height: 1.3; margin: 16px 0 8px }
+#detail { margin: 0 0 26px; color: #d3e4e8 }
+button { color: #0a2a36; background: #99e3cf; font: 700 15px/1.3 system-ui, sans-serif; border-radius: 9px; padding: 14px 18px; border: 0; cursor: pointer }
+button:hover { filter: brightness(1.08) }
+button:focus-visible { outline: 3px solid white; outline-offset: 3px }
+button:disabled { background: #ccd4da; cursor: default }
+#reset { padding: 14px 4px; background: none; color: white; font-weight: 500; text-decoration: underline; text-underline-offset: 4px }
+.controls { margin-top: auto; display: flex; flex-wrap: wrap; gap: 6px 16px }
+.heading { margin: 0 0 20px }
+.row { border-top: 1px solid #e3ebe8; padding: 14px 0; font-variant-numeric: tabular-nums; flex-wrap: wrap }
+.row strong { margin-right: auto }
+.row svg { width: 40px; height: 40px; background: #edf4f3; border-radius: 8px; color: #116b65 }
+#storage, footer { font-size: 14px; color: #536973 }
+#storage { margin: 12px 0 0 }
+footer { margin-top: 22px; max-width: 760px }
+@media (max-width: 740px) {
+  .grid { grid-template-columns: 1fr }
+  main { margin: 24px auto }
+  .row { gap: 8px; font-size: 14px }
+  .row svg { width: 32px; height: 32px }
+}
+</style>
+</head>
+<body>
+<svg style="position:absolute;width:0;height:0" aria-hidden="true">
+  <symbol id="leg" viewBox="0 0 40 40">
+    <path d="M6 32h28M10 30 30 10M25 7l8 8M7 18l3 7 6 1M15 29l3-4 4 5M29 19v11"/>
+  </symbol>
+  <symbol id="chest" viewBox="0 0 40 40">
+    <path d="M6 32h28M12 31V9h13l4 10M16 14v10h9M20 24v7M24 19h7M9 15H6v10h3"/>
+  </symbol>
+</svg>
+<main>
+  <header><span class="brand">Gym PR Tracker</span><span class="label">Offline update test</span></header>
+  <h1>Will your last set survive an update?</h1>
+  <p class="intro">Simulate an app closing halfway through an upgrade. Reopen the sample store to check all three sets and their machine icons. Everything runs in this tab.</p>
+  <noscript>Enable JavaScript to run the local simulation.</noscript>
+  <div class="grid">
+    <section aria-label="Simulation">
+      <div role="status" aria-atomic="true">
+        <span class="label" id="step">Local test</span>
+        <h2 id="status">Loading sample records</h2>
+        <p id="detail"></p>
+      </div>
+      <div class="controls">
+        <button id="next" disabled>Stage update</button>
+        <button id="reset">Reset sample</button>
+      </div>
+    </section>
+    <section aria-label="Stored workout">
+      <div class="heading"><strong>Sample workout</strong><span class="label" id="version"></span></div>
+      <div id="sets"></div>
+      <p id="storage"></p>
+    </section>
+  </div>
+  <footer>Husain AlFadhli · AI-assisted reconstruction using synthetic data. The icons stand in for photo references. The original iPhone acceptance check covered records and photos in Airplane Mode.</footer>
+</main>
+<script src="tracker.js"></script>
+<script>
+"use strict";
+const byId = id => document.getElementById(id);
+const namespace = "http://www.w3.org/2000/svg";
+let storage;
+let mode;
+try {
+  storage = window.localStorage;
+  storage.setItem("haf.gym-demo.probe", "ok");
+  storage.removeItem("haf.gym-demo.probe");
+  mode = "Browser storage · Sample data stays on this device.";
+} catch {
+  storage = Tracker.memory();
+  mode = "Temporary memory · Closing this tab clears the sample.";
+}
+
+function renderSet(row) {
+  const line = document.createElement("div");
+  line.className = "row";
+  const icon = document.createElementNS(namespace, "svg");
+  icon.setAttribute("aria-hidden", "true");
+  icon.setAttribute("fill", "none");
+  icon.setAttribute("stroke", "currentColor");
+  icon.setAttribute("stroke-width", "2");
+  icon.setAttribute("stroke-linejoin", "round");
+  const use = document.createElementNS(namespace, "use");
+  use.setAttribute("href", "#" + row.imageRef);
+  icon.append(use);
+  const name = document.createElement("strong");
+  name.textContent = row.exercise;
+  const amount = document.createElement("span");
+  amount.textContent = row.load.value + " kg × " + row.repetitions;
+  line.append(icon, name, amount);
+  return line;
+}
+
+function show(action) {
+  try {
+    // Create a fresh store on each step so no in-memory view can mask a failed write.
+    const state = Tracker.open(storage)[action]();
+    const complete = state.active === 2;
+    const step = complete ? 3 : state.pending ? 2 : 1;
+    const prompts = [
+      ["Before the upgrade", "Version 1 holds three sets. Stage a copy in the new format and stop just before activation.", "Stage update"],
+      ["Update interrupted", "The new copy is ready, but the original is still active. Simulate a restart without fetching anything.", "Restart offline"],
+      ["History preserved", "Version 2 matches each original weight, rep count and machine reference. Repeat the restart to check for duplicates.", "Restart again"],
+    ];
+    const [title, explanation, button] = prompts[step - 1];
+    byId("sets").replaceChildren(...state.sets.map(renderSet));
+    byId("version").textContent = "Active v" + state.active;
+    byId("storage").textContent = mode;
+    byId("step").textContent = "Step " + step + " / 3";
+    byId("status").textContent = title;
+    byId("detail").textContent = explanation;
+    byId("next").textContent = button;
+    byId("next").disabled = false;
+    byId("next").onclick = () => show(step === 1 ? "stage" : "restart");
+  } catch {
+    byId("step").textContent = "Check stopped";
+    byId("status").textContent = "Storage check failed";
+    byId("detail").textContent = "The sample could not be saved or verified. Check available browser storage and reset the sample.";
+    byId("next").disabled = true;
+  }
+}
+byId("reset").onclick = () => show("reset");
+show("load");
+</script>
+</body>
+</html>

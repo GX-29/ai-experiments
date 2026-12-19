@@ -1,9 +1,18 @@
-# Applied AI experiments
+# Applied AI and software testing
 
 **Husain AlFadhli** · Kuwait · August–December 2026  
 [Interactive portfolio](https://husain-alfadhli.hkfaaf.chatgpt.site/#ai) · [Public CV](https://husain-alfadhli.hkfaaf.chatgpt.site/files/Husain_AlFadhli_CV.pdf) · [Results](RESULTS.md) · [Data](data/measurements.json)
 
 I test how local AI systems behave when a task gets longer, a tool returns less context or an application has to recover from an interruption. I use small, inspectable tests to separate a plausible answer from a correct outcome.
+
+## Selected projects
+
+| Project | What I checked | Evidence |
+| --- | --- | --- |
+| [Gym PR Tracker](studies/gym-pr-tracker.md) | Could I reopen workout records on an iPhone without a connection? | Device observations and a five-step acceptance test |
+| [Kevin AI Builder](studies/kevin.md) | Could a finished build still have an unreachable roof? | A walk-through finding and a separate four-call model trace |
+| [Documentary Studio](studies/media.md) | Were 57 assets preserved when a 19-scene project resumed? | [Runnable file comparison](studies/asset-check.md) with controlled changes |
+| [Windows recovery](studies/recovery.md) | Did the recovered copies match their source snapshots? | Verification scope for 6,729 copied files across three snapshots |
 
 ## A bug that passed 50 tests
 
@@ -35,15 +44,16 @@ Use Python 3.10 or later from the repository root. The examples run offline with
 
 ```sh
 python tools/reservation_demo.py
+python tools/asset_check.py demo
 python tools/report.py --check
 python -m unittest discover -s tests -v
 ```
 
-Run `python tools/report.py` to print the [calculated tables](RESULTS.md). The calculations use the [published measurements](data/measurements.json). The ten tests cover the reporting code and the new ledger illustration. The historical model evaluations require their original environments and inputs.
+Run `python tools/report.py` to print the [calculated tables](RESULTS.md). The calculations use the [published measurements](data/measurements.json). The tests cover the report calculations, reservation example and file comparison. The historical model evaluations require their original environments and inputs.
 
 ## Evidence and scope
 
-I ran local trials and reviewed generated outputs, logs and test reports. ChatGPT and Codex assisted with experiment design, code, analysis and documentation. The ledger demonstration and report generator were written for this collection.
+I ran local trials and reviewed generated outputs, logs and test reports. ChatGPT and Codex assisted with experiment design, code, analysis and documentation. The reservation demo, file comparison example and report generator were written for this collection.
 
 - **Recorded tests** include scheduler scores, source retrieval comparisons, a model conversion log and media checks.
 - **Session observations** include performance figures transcribed from run summaries, configuration screens and visual inspections. A configured context limit alone says little about usable recall.

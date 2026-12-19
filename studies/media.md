@@ -1,4 +1,4 @@
-# Testing a local video workflow in English and Gulf Arabic
+# Documentary Studio · Reviewing a local video workflow
 
 [Back to the experiment index](../README.md)
 
@@ -13,6 +13,8 @@ A local writing model passed its draft to a verifier, then attempted repairs. Af
 ComfyUI generated three missing clips for a 19-scene project. The completed preproduction set contained **19 images, 19 video clips and 19 narration tracks**. After the workflow resumed, all 57 file hashes matched their previous values. The check confirmed that resuming preserved the completed assets.
 
 The 16:9 timeline ran for 190.117 seconds. Final export remained manual. The accompanying software suite recorded 489 passes and four skips. Those tests covered software behavior, leaving visual continuity for editorial review.
+
+[Try the file comparison](asset-check.md) on a synthetic 19-scene folder. The example introduces three changes while keeping the total number of files constant.
 
 ## 2 October · Timing captions to narration
 

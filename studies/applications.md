@@ -6,7 +6,7 @@ A model may produce a plausible plan while its host application fails to apply a
 
 ## 30 August–2 September · From a request to a 3D build
 
-In a Minecraft building assistant, I checked whether a local model could retain a request across a clarification, respect terrain constraints and pass a plan to a staged builder.
+In Kevin, a Minecraft building assistant, I checked whether a local model could retain a request across a clarification, respect terrain constraints and pass a plan to a staged builder.
 
 | Trial | Observed result |
 | --- | --- |
@@ -16,6 +16,8 @@ In a Minecraft building assistant, I checked whether a local model could retain 
 | Execute a four-storey plan | A 40 × 40 × 18 build finished six stages with 11,621 recorded operations. Visual inspection found no stairs to the roof. |
 
 The selected area, terrain plan and four-storey build were separate trials. The final inspection covered one design. The automated roof detector still needed an independent check.
+
+[Read the Kevin case study](kevin.md) for the missing roof access and a separate run where all four model responses parsed as JSON but failed the application schema.
 
 ## 18 October · Structured output in a game client
 

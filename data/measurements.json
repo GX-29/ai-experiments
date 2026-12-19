@@ -1,0 +1,88 @@
+{
+  "scheduler": {
+    "checks": 25,
+    "passed": {
+      "A first": 23,
+      "B first": 6,
+      "B retry": 25
+    }
+  },
+  "retrieval": {
+    "baseline": {
+      "tokens": 130487,
+      "peak": 21552,
+      "request_seconds": 102.96,
+      "calls": 16
+    },
+    "compact": {
+      "tokens": 51068,
+      "peak": 11187,
+      "request_seconds": 52.51,
+      "calls": 16
+    }
+  },
+  "selection": {
+    "full": {
+      "tokens": 54014,
+      "calls": 16
+    },
+    "selected": {
+      "tokens": 54795,
+      "calls": 11
+    }
+  },
+  "summary": {
+    "warmups": 1,
+    "wall_seconds_sorted": [
+      3.435704,
+      3.436916,
+      3.522526
+    ],
+    "required_facts": 4,
+    "facts_retained": [
+      4,
+      4,
+      4
+    ]
+  },
+  "server": {
+    "drafts": 1862,
+    "accepted": 1555
+  },
+  "matrix": {
+    "n": 8192,
+    "warmups": 10,
+    "iterations": 50,
+    "tflops": {
+      "FP32": 56.47,
+      "TF32": 138.03,
+      "FP16": 180.27,
+      "BF16": 185.32
+    }
+  },
+  "builds": {
+    "repetitions": 5,
+    "tokens_per_second": {
+      "13.0": {
+        "PP512": 4068.41,
+        "PP4096": 4711.01,
+        "TG128": 154.16,
+        "TG512": 159.17
+      },
+      "13.5": {
+        "PP512": 7294.03,
+        "PP4096": 7326.16,
+        "TG128": 164.69,
+        "TG512": 127.23
+      }
+    }
+  },
+  "media": {
+    "images": 19,
+    "clips": 19,
+    "narration": 19,
+    "unchanged": 57,
+    "initial_lufs": -21.28,
+    "final_lufs": -16.2
+  }
+}
